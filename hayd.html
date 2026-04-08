@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hyd's Garden</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --bg: #ffffff; --accent: #ff85a1; --soft-green: #e2efd5; }
+        body { background-color: #fcfcfc; font-family: 'Quicksand', sans-serif; margin: 0; display: flex; flex-direction: column; align-items: center; color: #444; padding-bottom: 100px; overflow-x: hidden; }
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--accent); margin: 20px 0 5px 0; }
+        .sub-title { font-size: 0.85rem; color: #bbb; font-weight: 600; margin-bottom: 15px; background: white; padding: 5px 15px; border-radius: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+        
+        #garden-area { position: relative; width: 92vw; height: 320px; max-width: 500px; background-color: var(--bg); background-image: radial-gradient(var(--soft-green) 1.5px, transparent 1.5px); background-size: 20px 20px; border-radius: 25px; border: 8px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.06); overflow: hidden; touch-action: none; }
+        .planted-flower { position: absolute; transform: translate(-50%, -50%); pointer-events: none; animation: bloom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); width: 60px; }
+        @keyframes bloom { 0% { transform: translate(-50%, -50%) scale(0); } 100% { transform: translate(-50%, -50%) scale(1); } }
+
+        .drawing-panel { background: white; padding: 15px; border-radius: 25px; width: 85%; max-width: 320px; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.04); margin-top: 15px; }
+        #drawCanvas { background: #fff; border: 2px solid #fff5f7; border-radius: 15px; touch-action: none; width: 220px; height: 180px; }
+        
+        .palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0; }
+        .color-btn { height: 42px; border-radius: 12px; border: 2px solid white; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 8px; font-weight: bold; color: white; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
+        .color-btn span { font-size: 7px; opacity: 0.9; font-weight: 400; }
+        .color-btn.active { transform: scale(1.05); border: 2px solid #444; }
+
+        button { width: 100%; padding: 12px; border-radius: 50px; border: none; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        #plant-btn { background: var(--accent); color: white; margin-top: 8px; font-size: 1rem; }
+
+        .month-section { width: 90%; max-width: 600px; margin-top: 25px; background: white; padding: 20px; border-radius: 25px; border-bottom: 5px solid #ffeef2; }
+        .month-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #eee; padding-bottom: 10px; margin-bottom: 15px; }
+        .month-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #555; }
+        
+        .stats-box { background: #fffcfd; padding: 12px; border-radius: 15px; margin-bottom: 15px; font-size: 0.8rem; border: 1px solid #fff0f3; }
+        .stat-line { display: inline-block; margin-right: 8px; padding: 3px 8px; border-radius: 10px; background: white; border: 1px solid #eee; margin-bottom: 4px; }
+        .stat-msg { font-style: italic; color: var(--accent); margin-top: 12px; font-family: 'Dancing Script', cursive; font-size: 1.35rem; line-height: 1.3; }
+
+        .flower-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .flower-card { background: #fff; padding: 5px; border-radius: 12px; text-align: center; border: 1px solid #fcfcfc; }
+        .flower-card img { width: 100%; border-radius: 8px; }
+
+        #bird-pop { 
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0);
+            background: white; padding: 25px; border-radius: 25px; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            z-index: 1000; text-align: center; width: 75%; max-width: 260px; border: 2px solid var(--accent); transition: 0.4s;
+        }
+        #bird-pop.show { transform: translate(-50%, -50%) scale(1); }
+    </style>
+</head>
+<body>
+
+<h1>Hyd's Garden</h1>
+<div class="sub-title" id="header-status">Mulai: 1 April 2026</div>
+
+<div id="garden-area"></div>
+
+<div class="drawing-panel">
+    <canvas id="drawCanvas" width="220" height="180"></canvas>
+    <div class="palette">
+        <div class="color-btn active" style="background: #ed7899;" onclick="changeColor('#ed7899', 'Happy', this)">PINK <span>Happy</span></div>
+        <div class="color-btn" style="background: #f1c40f;" onclick="changeColor('#f1c40f', 'Sad', this)">YEL <span>Sad</span></div>
+        <div class="color-btn" style="background: #e74c3c;" onclick="changeColor('#e74c3c', 'Angry', this)">RED <span>Angry</span></div>
+        <div class="color-btn" style="background: #27ae60;" onclick="changeColor('#27ae60', 'Thankful', this)">GRN <span>Thankful</span></div>
+        <div class="color-btn" style="background: #e67e22;" onclick="changeColor('#e67e22', 'Anxiety', this)">ORG <span>Anxiety</span></div>
+        <div class="color-btn" style="background: #3498db;" onclick="changeColor('#3498db', 'Lonely', this)">BLU <span>Lonely</span></div>
+        <div class="color-btn" style="background: #9b59b6;" onclick="changeColor('#9b59b6', 'Galau', this)">PURP <span>Galau</span></div>
+        <div class="color-btn" style="background: #8d6e63;" onclick="changeColor('#8d6e63', 'Neutral', this)">BRWN <span>Dekor</span></div>
+    </div>
+    <button onclick="clearCanvas()" style="font-size: 11px; background: #f8f8f8; color: #999; margin-bottom: 5px;">Hapus Gambar</button>
+    <button id="plant-btn" onclick="prepare()">Tanam Bunga ✨</button>
+</div>
+
+<div id="journal-container" style="width: 100%; display: flex; flex-direction: column; align-items: center;"></div>
+
+<div id="bird-pop">
+    <div style="font-size: 40px;" id="pop-emoji">🐦💌</div>
+    <p id="pop-text" style="font-size: 0.95rem; font-weight: 600; color: #444; margin: 15px 0;"></p>
+    <button onclick="closePop()" style="background: var(--accent); color: white; padding: 10px; border-radius: 20px;">Amin! 💖</button>
+</div>
+
+<script>
+    const canvas = document.getElementById('drawCanvas');
+    const ctx = canvas.getContext('2d');
+    const garden = document.getElementById('garden-area');
+    const birdPop = document.getElementById('bird-pop');
+    
+    let isDrawing = false, currentColor = '#ed7899', currentEmotion = 'Happy', isReady = false;
+    // Menggunakan key penyimpanan yang berbeda agar tidak bentrok dengan data lama
+    let journalData = JSON.parse(localStorage.getItem('hydGarden_v3')) || [];
+    const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+    const messageLib = {
+        Happy: [
+            "Level cantiknya Hyd naik 1000% kalau lagi happy gini! 🌟",
+            "Mood Hyd hari ini lebih manis daripada boba gula aren! 🧋💖",
+            "Keep blooming, Hyd! Bahagiamu itu nular ke semua orang! 🌷",
+            "Dunia berasa milik Hyd, yang lain cuma ngontrak! 👑",
+            "Senyummu hari ini bikin matahari minder karena kalah terang! ☀️✨",
+            "Hari ini Hyd bener-bener definisi 'Happy Pill' sedunia! 💊✨",
+            "Tertawalah sesuka hati, Hyd. Itu musik terindah buat Birdie! 🎶",
+            "Energi positifmu hari ini bener-bener 'Main Character' banget! 🎬",
+            "Jangan berhenti bahagia ya, karena Hyd versi happy itu paling juara! 🏆",
+            "Pipi Hyd pasti lagi merona karena bahagia ya? Gemes! 🍭"
+        ],
+        Sad: [
+            "Nggak apa-apa 'Blue', Hyd. Bunga pun butuh hujan buat mekar. ☁️💖",
+            "Kalau Hyd sedih, sini Birdie pinjemin sayap buat sandaran. 🐦🌷",
+            "Besok Birdie bawain pelangi paling besar buat Hyd. Janji! 🌈",
+            "Sedih itu cuma tamu, Hyd. Jangan dikasih kunci kamar ya. 扉💨",
+            "Menangis bukan berarti lemah, itu tandanya hatimu lembut. 🌸💧",
+            "Satu pelukan virtual buat Hyd yang lagi hebat berjuang! 🧸",
+            "Jangan terlalu lama mendung ya, Hyd. Birdie kangen senyummu. ⛅",
+            "Habis gelap terbitlah terang, habis sedih munculah Hyd yang girang! ✨",
+            "Istirahat dulu ya hatinya, besok kita coba bahagia lagi. 🌙",
+            "Hyd hebat sudah bertahan sampai detik ini. Proud of you! 💖"
+        ],
+        Angry: [
+            "Emosi itu kayak kentut, keluarin pelan-pelan ya Hyd! 🔥🍰",
+            "Naga boba keluar ya? Tarik napas.. jangan bakar cantikmu! 🐲🔥",
+            "Marahin bantal aja, jangan simpen di hati nanti jerawatan! 😖💢",
+            "Sabar ya Sayang.. Nanti Birdie beliin es krim imajiner. 🍡",
+            "Keluarkan apinya lewat olahraga atau teriak di bantal yuk! 🏃‍♀️",
+            "Aura galakmu tetep kalah sama aura cantikmu kok, tenang! ✨",
+            "Jangan biarkan marah ngerusak mood cantikmu seharian, Hyd. 🚫",
+            "Tarik napas dalam... buang semua keselnya bareng napas itu. 🌬️",
+            "Dunia emang kadang nyebelin, tapi Hyd harus tetep keren! 😎",
+            "Sabar itu subur, Hyd. Nanti buahnya manis banget. 🍎✨"
+        ],
+        Thankful: [
+            "Hati yang bersyukur itu skincare paling ampuh, Hyd Glowing! 🌿🍯",
+            "Hyd lagi jadi magnet berkah nih! Semesta makin sayang. ✨",
+            "Syukur itu kayak pupuk, bikin taman hati Hyd subur. 💐",
+            "Duh, malaikat pasti lagi senyum nulis amal baik Hyd! 📝💖",
+            "Tetap membumi meskipun prestasimu melangit ya, Sayang. 🌍🚀",
+            "Hati yang lega karena syukur itu mahal harganya. Proud of you! 💎",
+            "Hyd, terima kasih ya sudah jadi inspirasi hari ini! 🌟",
+            "Bersyukur bikin yang sedikit berasa cukup, kamu hebat! 🤲✨",
+            "Tuhan sayang Hyd, dan Hyd sayang hidup. Perpaduan sempurna! 🌈",
+            "Semoga rasa syukur ini bawa banyak keajaiban baru buatmu! 🪄"
+        ],
+        Anxiety: [
+            "Otak lagi muter kenceng? Tarik napas, buang pelan... 🧘‍♀️🎀",
+            "Anxiety itu cuma skenario horor, aslinya Hyd aman! 🛡️",
+            "Napas dulu, Hyd. Fokus ke hal kecil yang bikin nyaman. ☕",
+            "Overthinking itu capek tapi nggak maju-maju. Turun yuk! 🏃‍♀️💨",
+            "Dunia nggak akan kiamat karena satu kesalahan. Chill! 🍦",
+            "Satu-satu ya sayang, jangan dipikirin barengan sekaligus. 💻❌",
+            "Matikan sebentar riuh di kepalamu, dengerin detak jantungmu. 💓",
+            "Kamu sudah melakukan yang terbaik, hasilnya biar Tuhan yang atur. 🤲",
+            "Jangan takut sama hari esok, Hyd yang sekarang sudah kuat! 💪",
+            "Birdie jagain di sini, tenangin hatimu ya cantik. 🐦🛡️"
+        ],
+        Lonely: [
+            "Birdie terbang di sini buat kamu! Kamu itu limited edition. 🎵🍓",
+            "Sendiri bukan sepi. Itu waktunya Hyd 'Me-Time' Princess! 👸💄",
+            "Ingat ada Birdie yang selalu dengerin curhatanmu. 🐦👂",
+            "Bulan pun sendirian tapi tetep cantik bersinar. Kayak kamu! 🌙✨",
+            "Hyd nggak sendiri, banyak doa yang jagain kamu. 🙏✨",
+            "Kesepian itu momen buat lebih sayang sama diri sendiri. 🗣️💖",
+            "Mending sendiri daripada di keramaian tapi nggak dianggap. 💎",
+            "Jangan lupa dengerin lagu favorit biar sepinya pergi jauh! 🎧",
+            "Sini Birdie temenin, kita liat taman bunga bareng-bareng. 🌸",
+            "Kamu itu berharga, dengan atau tanpa orang lain di sampingmu. 💖"
+        ],
+        Galau: [
+            "Hyd, galau itu kayak baju kebalik. Nggak nyaman, tapi tinggal diputer aja beres! 👕🔄",
+            "Inget Sayang, kamu itu berlian asli. Jangan nangisin kerikil! 💎👀",
+            "Galau karena dia? Duh, dia itu cuma rempeyek di hidupmu. Banyak menu lain! 🍛",
+            "Hati lagi retak? Lemnya pakai 'Self-Love' dan 'Transferan' ya! 💸✨",
+            "Perasaanmu lagi kayak mi instan ya? Direbus dulu, nantinya enak kok! 🍜🔥",
+            "Nangisin dia itu kayak nunggu tukang bakso tapi kamunya di bunker. Nggak guna! 🏰🍡",
+            "Kamu itu Limited Edition. Dia nggak peka? Berarti dia nggak sanggup beli kamu! 🏷️👑",
+            "Jangan kasih panggung buat galaumu. Kamu itu sutradaranya! 🎬🎬",
+            "Masa depan Hyd terlalu cerah buat disuramkan sama satu orang. ☀️",
+            "Galau boleh, tapi jangan lupa makan. Kamu harus tetep sehat & cantik! 🍕"
+        ],
+        Neutral: [
+            "Warna cokelat ini bikin tamanmu makin estetik, Hyd! 🤎",
+            "Simpel tapi elegan, kayak gaya Hyd hari ini. ✨",
+            "Dekorasi kecil yang bikin suasana jadi beda. Bagus! 🎨",
+            "Taman Hyd makin lengkap warnanya sekarang. 🌈",
+            "Kadang yang netral itu yang paling menenangkan hati. 🌿",
+            "Sentuhan yang pas buat mempercantik sudut taman! 🎀",
+            "Suka banget sama kombinasi warnanya, Hyd pinter desain! 👏",
+            "Terus berkarya ya, Hyd. Birdie suka liat hasilnya! 🐦💖",
+            "Warna ini bikin adem mata yang liat, makasih Hyd! 🍵",
+            "Elegansi dalam kesederhanaan. Klasik banget! 🎻"
+        ]
+    };
+
+    window.onload = () => { renderJournal(); journalData.forEach(f => drawOnGarden(f.img, f.x, f.y)); updateHeader(); };
+
+    function getPos(e) { const rect = canvas.getBoundingClientRect(); const clientX = e.touches ? e.touches[0].clientX : e.clientX; const clientY = e.touches ? e.touches[0].clientY : e.clientY; return { x: clientX - rect.left, y: clientY - rect.top }; }
+    canvas.addEventListener('mousedown', (e) => { isDrawing = true; ctx.beginPath(); const pos = getPos(e); ctx.moveTo(pos.x, pos.y); });
+    canvas.addEventListener('mousemove', (e) => { if(!isDrawing) return; e.preventDefault(); const pos = getPos(e); ctx.lineTo(pos.x, pos.y); ctx.stroke(); });
+    window.addEventListener('mouseup', () => isDrawing = false);
+    canvas.addEventListener('touchstart', (e) => { isDrawing = true; ctx.beginPath(); const pos = getPos(e); ctx.moveTo(pos.x, pos.y); });
+    canvas.addEventListener('touchmove', (e) => { if(!isDrawing) return; e.preventDefault(); const pos = getPos(e); ctx.lineTo(pos.x, pos.y); ctx.stroke(); }, {passive: false});
+
+    ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.strokeStyle = currentColor;
+
+    function changeColor(c, emo, btn) {
+        currentColor = c; ctx.strokeStyle = c; currentEmotion = emo;
+        document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    function clearCanvas() { ctx.clearRect(0, 0, 220, 180); }
+    function prepare() { isReady = true; document.getElementById('plant-btn').innerText = "Ketuk area taman!"; }
+
+    garden.addEventListener('click', (e) => {
+        if(!isReady) return;
+        const rect = garden.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const img = canvas.toDataURL();
+        
+        let startBase = new Date(2026, 3, 1); 
+        let entryDate = new Date(startBase);
+        entryDate.setDate(startBase.getDate() + journalData.length);
+
+        const entry = {
+            img, x, y, emotion: currentEmotion,
+            month: monthNames[entryDate.getMonth()],
+            year: entryDate.getFullYear(),
+            dayNum: entryDate.getDate(),
+            fullDate: entryDate.getDate() + " " + monthNames[entryDate.getMonth()]
+        };
+
+        journalData.push(entry);
+        localStorage.setItem('hydGarden_v3', JSON.stringify(journalData));
+        drawOnGarden(img, x, y);
+        showBirdInstant(currentEmotion);
+
+        renderJournal();
+        updateHeader();
+        isReady = false;
+        document.getElementById('plant-btn').innerText = "Tanam Bunga ✨";
+        clearCanvas();
+    });
+
+    function showBirdInstant(emo) {
+        const list = messageLib[emo] || messageLib['Happy'];
+        const randomMsg = list[Math.floor(Math.random() * list.length)];
+        document.getElementById('pop-text').innerText = randomMsg;
+        birdPop.classList.add('show');
+    }
+
+    function closePop() { birdPop.classList.remove('show'); }
+
+    function drawOnGarden(imgSrc, x, y) {
+        const el = document.createElement('img');
+        el.src = imgSrc; el.className = 'planted-flower';
+        el.style.left = x + 'px'; el.style.top = y + 'px';
+        garden.appendChild(el);
+    }
+
+    function renderJournal() {
+        const container = document.getElementById('journal-container');
+        container.innerHTML = '';
+        const groups = {};
+        journalData.forEach(item => {
+            const key = item.month + " " + item.year;
+            if(!groups[key]) groups[key] = [];
+            groups[key].push(item);
+        });
+
+        Object.keys(groups).forEach(monthKey => {
+            const items = groups[monthKey];
+            const counts = {};
+            items.forEach(it => { if(it.emotion !== 'Neutral') counts[it.emotion] = (counts[it.emotion] || 0) + 1; });
+            
+            let maxEmo = 'Happy', maxVal = -1;
+            let summaryHtml = "";
+            for (const emo in counts) {
+                summaryHtml += `<span class="stat-line">${emo}: ${counts[emo]}</span>`;
+                if(counts[emo] > maxVal) { maxVal = counts[emo]; maxEmo = emo; }
+            }
+
+            const list = messageLib[maxEmo] || messageLib['Happy'];
+            const monthlyMsg = list[Math.floor(Math.random() * list.length)];
+
+            const section = document.createElement('div');
+            section.className = 'month-section';
+            section.innerHTML = `
+                <div class="month-header">
+                    <div class="month-title">${monthKey}</div>
+                    <div style="font-size: 11px; color: #ff85a1; font-weight:700;">${items.length} Bunga</div>
+                </div>
+                <div class="stats-box">
+                    ${summaryHtml || '<span class="stat-line">Hanya Dekorasi</span>'}
+                    <div class="stat-msg">Dominan ${maxEmo}: "${monthlyMsg}"</div>
+                </div>
+                <div class="flower-grid">${items.map(it => `<div class="flower-card"><img src="${it.img}"><div style="font-size:9px;color:#ccc;">Tgl ${it.dayNum}</div></div>`).join('')}</div>`;
+            container.prepend(section);
+        });
+    }
+
+    function updateHeader() {
+        if(journalData.length > 0) {
+            let last = journalData[journalData.length - 1];
+            document.getElementById('header-status').innerText = "Terakhir: " + last.fullDate;
+        }
+    }
+</script>
+</body>
+</html>
