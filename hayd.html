@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Hyd's Garden</title>
+    <title>Hayd's Garden</title>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
     
     <style>
@@ -49,7 +49,7 @@
 </head>
 <body>
 
-<h1>Hyd's Garden</h1>
+<h1>Hayd's Garden</h1>
 <div class="sub-title" id="header-status">Mulai: 1 April 2026</div>
 
 <div id="garden-area"></div>
@@ -85,77 +85,77 @@
     const birdPop = document.getElementById('bird-pop');
     
     let isDrawing = false, currentColor = '#ed7899', currentEmotion = 'Happy', isReady = false;
-    // Menggunakan key penyimpanan yang berbeda agar tidak bentrok dengan data lama
-    let journalData = JSON.parse(localStorage.getItem('hydGarden_v3')) || [];
+    let journalData = JSON.parse(localStorage.getItem('haydGarden_v3')) || [];
     const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 
+    // DATABASE 10+ PESAN PER EMOSI
     const messageLib = {
         Happy: [
-            "Level cantiknya Hyd naik 1000% kalau lagi happy gini! 🌟",
-            "Mood Hyd hari ini lebih manis daripada boba gula aren! 🧋💖",
-            "Keep blooming, Hyd! Bahagiamu itu nular ke semua orang! 🌷",
-            "Dunia berasa milik Hyd, yang lain cuma ngontrak! 👑",
+            "Level cantiknya Hayd naik 1000% kalau lagi happy gini! 🌟",
+            "Mood Hayd hari ini lebih manis daripada boba gula aren! 🧋💖",
+            "Keep blooming, Hayd! Bahagiamu itu nular ke semua orang! 🌷",
+            "Dunia berasa milik Hayd, yang lain cuma ngontrak! 👑",
             "Senyummu hari ini bikin matahari minder karena kalah terang! ☀️✨",
-            "Hari ini Hyd bener-bener definisi 'Happy Pill' sedunia! 💊✨",
-            "Tertawalah sesuka hati, Hyd. Itu musik terindah buat Birdie! 🎶",
+            "Hari ini Hayd bener-bener definisi 'Happy Pill' sedunia! 💊✨",
+            "Tertawalah sesuka hati, Hayd. Itu musik terindah buat Birdie! 🎶",
             "Energi positifmu hari ini bener-bener 'Main Character' banget! 🎬",
-            "Jangan berhenti bahagia ya, karena Hyd versi happy itu paling juara! 🏆",
-            "Pipi Hyd pasti lagi merona karena bahagia ya? Gemes! 🍭"
+            "Jangan berhenti bahagia ya, karena Hayd versi happy itu paling juara! 🏆",
+            "Pipi Hayd pasti lagi merona karena bahagia ya? Gemes! 🍭"
         ],
         Sad: [
-            "Nggak apa-apa 'Blue', Hyd. Bunga pun butuh hujan buat mekar. ☁️💖",
-            "Kalau Hyd sedih, sini Birdie pinjemin sayap buat sandaran. 🐦🌷",
-            "Besok Birdie bawain pelangi paling besar buat Hyd. Janji! 🌈",
-            "Sedih itu cuma tamu, Hyd. Jangan dikasih kunci kamar ya. 扉💨",
+            "Nggak apa-apa 'Blue', Hayd. Bunga pun butuh hujan buat mekar. ☁️💖",
+            "Kalau Hayd sedih, sini Birdie pinjemin sayap buat sandaran. 🐦🌷",
+            "Besok Birdie bawain pelangi paling besar buat Hayd. Janji! 🌈",
+            "Sedih itu cuma tamu, Hayd. Jangan dikasih kunci kamar ya. 🚪💨",
             "Menangis bukan berarti lemah, itu tandanya hatimu lembut. 🌸💧",
-            "Satu pelukan virtual buat Hyd yang lagi hebat berjuang! 🧸",
-            "Jangan terlalu lama mendung ya, Hyd. Birdie kangen senyummu. ⛅",
-            "Habis gelap terbitlah terang, habis sedih munculah Hyd yang girang! ✨",
+            "Satu pelukan virtual buat Hayd yang lagi hebat berjuang! 🧸",
+            "Jangan terlalu lama mendung ya, Hayd. Birdie kangen senyummu. ⛅",
+            "Habis gelap terbitlah terang, habis sedih munculah Hayd yang girang! ✨",
             "Istirahat dulu ya hatinya, besok kita coba bahagia lagi. 🌙",
-            "Hyd hebat sudah bertahan sampai detik ini. Proud of you! 💖"
+            "Hayd hebat sudah bertahan sampai detik ini. Proud of you! 💖"
         ],
         Angry: [
-            "Emosi itu kayak kentut, keluarin pelan-pelan ya Hyd! 🔥🍰",
+            "Emosi itu kayak kentut, keluarin pelan-pelan ya Hayd! 🔥🍰",
             "Naga boba keluar ya? Tarik napas.. jangan bakar cantikmu! 🐲🔥",
             "Marahin bantal aja, jangan simpen di hati nanti jerawatan! 😖💢",
             "Sabar ya Sayang.. Nanti Birdie beliin es krim imajiner. 🍡",
             "Keluarkan apinya lewat olahraga atau teriak di bantal yuk! 🏃‍♀️",
             "Aura galakmu tetep kalah sama aura cantikmu kok, tenang! ✨",
-            "Jangan biarkan marah ngerusak mood cantikmu seharian, Hyd. 🚫",
+            "Jangan biarkan marah ngerusak mood cantikmu seharian, Hayd. 🚫",
             "Tarik napas dalam... buang semua keselnya bareng napas itu. 🌬️",
-            "Dunia emang kadang nyebelin, tapi Hyd harus tetep keren! 😎",
-            "Sabar itu subur, Hyd. Nanti buahnya manis banget. 🍎✨"
+            "Dunia emang kadang nyebelin, tapi Hayd harus tetep keren! 😎",
+            "Sabar itu subur, Hayd. Nanti buahnya manis banget. 🍎✨"
         ],
         Thankful: [
-            "Hati yang bersyukur itu skincare paling ampuh, Hyd Glowing! 🌿🍯",
-            "Hyd lagi jadi magnet berkah nih! Semesta makin sayang. ✨",
-            "Syukur itu kayak pupuk, bikin taman hati Hyd subur. 💐",
-            "Duh, malaikat pasti lagi senyum nulis amal baik Hyd! 📝💖",
+            "Hati yang bersyukur itu skincare paling ampuh, Hayd Glowing! 🌿🍯",
+            "Hayd lagi jadi magnet berkah nih! Semesta makin sayang. ✨",
+            "Syukur itu kayak pupuk, bikin taman hati Hayd subur. 💐",
+            "Duh, malaikat pasti lagi senyum nulis amal baik Hayd! 📝💖",
             "Tetap membumi meskipun prestasimu melangit ya, Sayang. 🌍🚀",
             "Hati yang lega karena syukur itu mahal harganya. Proud of you! 💎",
-            "Hyd, terima kasih ya sudah jadi inspirasi hari ini! 🌟",
+            "Hayd, terima kasih ya sudah jadi inspirasi hari ini! 🌟",
             "Bersyukur bikin yang sedikit berasa cukup, kamu hebat! 🤲✨",
-            "Tuhan sayang Hyd, dan Hyd sayang hidup. Perpaduan sempurna! 🌈",
+            "Tuhan sayang Hayd, dan Hayd sayang hidup. Perpaduan sempurna! 🌈",
             "Semoga rasa syukur ini bawa banyak keajaiban baru buatmu! 🪄"
         ],
         Anxiety: [
             "Otak lagi muter kenceng? Tarik napas, buang pelan... 🧘‍♀️🎀",
-            "Anxiety itu cuma skenario horor, aslinya Hyd aman! 🛡️",
-            "Napas dulu, Hyd. Fokus ke hal kecil yang bikin nyaman. ☕",
+            "Anxiety itu cuma skenario horor, aslinya Hayd aman! 🛡️",
+            "Napas dulu, Hayd. Fokus ke hal kecil yang bikin nyaman. ☕",
             "Overthinking itu capek tapi nggak maju-maju. Turun yuk! 🏃‍♀️💨",
             "Dunia nggak akan kiamat karena satu kesalahan. Chill! 🍦",
             "Satu-satu ya sayang, jangan dipikirin barengan sekaligus. 💻❌",
             "Matikan sebentar riuh di kepalamu, dengerin detak jantungmu. 💓",
             "Kamu sudah melakukan yang terbaik, hasilnya biar Tuhan yang atur. 🤲",
-            "Jangan takut sama hari esok, Hyd yang sekarang sudah kuat! 💪",
+            "Jangan takut sama hari esok, Hayd yang sekarang sudah kuat! 💪",
             "Birdie jagain di sini, tenangin hatimu ya cantik. 🐦🛡️"
         ],
         Lonely: [
             "Birdie terbang di sini buat kamu! Kamu itu limited edition. 🎵🍓",
-            "Sendiri bukan sepi. Itu waktunya Hyd 'Me-Time' Princess! 👸💄",
+            "Sendiri bukan sepi. Itu waktunya Hayd 'Me-Time' Princess! 👸💄",
             "Ingat ada Birdie yang selalu dengerin curhatanmu. 🐦👂",
             "Bulan pun sendirian tapi tetep cantik bersinar. Kayak kamu! 🌙✨",
-            "Hyd nggak sendiri, banyak doa yang jagain kamu. 🙏✨",
+            "Hayd nggak sendiri, banyak doa yang jagain kamu. 🙏✨",
             "Kesepian itu momen buat lebih sayang sama diri sendiri. 🗣️💖",
             "Mending sendiri daripada di keramaian tapi nggak dianggap. 💎",
             "Jangan lupa dengerin lagu favorit biar sepinya pergi jauh! 🎧",
@@ -163,7 +163,7 @@
             "Kamu itu berharga, dengan atau tanpa orang lain di sampingmu. 💖"
         ],
         Galau: [
-            "Hyd, galau itu kayak baju kebalik. Nggak nyaman, tapi tinggal diputer aja beres! 👕🔄",
+            "Hayd, galau itu kayak baju kebalik. Nggak nyaman, tapi tinggal diputer aja beres! 👕🔄",
             "Inget Sayang, kamu itu berlian asli. Jangan nangisin kerikil! 💎👀",
             "Galau karena dia? Duh, dia itu cuma rempeyek di hidupmu. Banyak menu lain! 🍛",
             "Hati lagi retak? Lemnya pakai 'Self-Love' dan 'Transferan' ya! 💸✨",
@@ -171,25 +171,26 @@
             "Nangisin dia itu kayak nunggu tukang bakso tapi kamunya di bunker. Nggak guna! 🏰🍡",
             "Kamu itu Limited Edition. Dia nggak peka? Berarti dia nggak sanggup beli kamu! 🏷️👑",
             "Jangan kasih panggung buat galaumu. Kamu itu sutradaranya! 🎬🎬",
-            "Masa depan Hyd terlalu cerah buat disuramkan sama satu orang. ☀️",
+            "Masa depan Hayd terlalu cerah buat disuramkan sama satu orang. ☀️",
             "Galau boleh, tapi jangan lupa makan. Kamu harus tetep sehat & cantik! 🍕"
         ],
         Neutral: [
-            "Warna cokelat ini bikin tamanmu makin estetik, Hyd! 🤎",
-            "Simpel tapi elegan, kayak gaya Hyd hari ini. ✨",
+            "Warna cokelat ini bikin tamanmu makin estetik, Hayd! 🤎",
+            "Simpel tapi elegan, kayak gaya Hayd hari ini. ✨",
             "Dekorasi kecil yang bikin suasana jadi beda. Bagus! 🎨",
-            "Taman Hyd makin lengkap warnanya sekarang. 🌈",
+            "Taman Hayd makin lengkap warnanya sekarang. 🌈",
             "Kadang yang netral itu yang paling menenangkan hati. 🌿",
             "Sentuhan yang pas buat mempercantik sudut taman! 🎀",
-            "Suka banget sama kombinasi warnanya, Hyd pinter desain! 👏",
-            "Terus berkarya ya, Hyd. Birdie suka liat hasilnya! 🐦💖",
-            "Warna ini bikin adem mata yang liat, makasih Hyd! 🍵",
+            "Suka banget sama kombinasi warnanya, Hayd pinter desain! 👏",
+            "Terus berkarya ya, Hayd. Birdie suka liat hasilnya! 🐦💖",
+            "Warna ini bikin adem mata yang liat, makasih Hayd! 🍵",
             "Elegansi dalam kesederhanaan. Klasik banget! 🎻"
         ]
     };
 
     window.onload = () => { renderJournal(); journalData.forEach(f => drawOnGarden(f.img, f.x, f.y)); updateHeader(); };
 
+    // Canvas Logic
     function getPos(e) { const rect = canvas.getBoundingClientRect(); const clientX = e.touches ? e.touches[0].clientX : e.clientX; const clientY = e.touches ? e.touches[0].clientY : e.clientY; return { x: clientX - rect.left, y: clientY - rect.top }; }
     canvas.addEventListener('mousedown', (e) => { isDrawing = true; ctx.beginPath(); const pos = getPos(e); ctx.moveTo(pos.x, pos.y); });
     canvas.addEventListener('mousemove', (e) => { if(!isDrawing) return; e.preventDefault(); const pos = getPos(e); ctx.lineTo(pos.x, pos.y); ctx.stroke(); });
@@ -215,6 +216,7 @@
         const y = e.clientY - rect.top;
         const img = canvas.toDataURL();
         
+        // Mulai 1 April 2026
         let startBase = new Date(2026, 3, 1); 
         let entryDate = new Date(startBase);
         entryDate.setDate(startBase.getDate() + journalData.length);
@@ -228,8 +230,9 @@
         };
 
         journalData.push(entry);
-        localStorage.setItem('hydGarden_v3', JSON.stringify(journalData));
+        localStorage.setItem('haydGarden_v3', JSON.stringify(journalData));
         drawOnGarden(img, x, y);
+        
         showBirdInstant(currentEmotion);
 
         renderJournal();
